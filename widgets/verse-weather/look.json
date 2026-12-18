@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "today's weather in Ljubljana (temperature, condition, high and low) and a Bible verse of the day with its reference, with today's date",
+  "asked": "match the red angel wallpaper and icons: dark blood red and near black ground, bone white ink, engraving feel, Orthodox Christian, Orthodox three-bar cross",
+  "theme": false,
+  "build": "weather",
+  "things": ["Orthodox three-bar cross", "vigil lamp", "psalter page", "prayer rope", "church bell", "icon corner"],
+  "ideas": [
+    {"name": "Cross and verse", "body": "a bone Orthodox three-bar cross drawn flat at the leading side on a deep blood red ground, verse in bone serif beside it", "holds": "the cross stands beside the temperature; the verse and its reference fill the rest", "detail": "no figures, no glow, no texture", "own": false, "ground": "#2A0507 #4C0A0C #F2E6DC #E0261B, dark twin #1A0304", "type": "default", "rows": "hourly temperatures as a line chart in large", "fit": 5, "calm": false},
+    {"name": "Psalter page", "body": "a bone page on a near black ground, the verse in dark serif with a red first letter, weather on a thin red band at the foot", "holds": "the red initial leads the verse; the band holds temperature and high and low", "detail": "no ornament borders", "own": false, "ground": "#0B0505 #F2E6DC #8E1A16 #2A0507", "type": "default", "rows": "hours as small columns on the band", "fit": 4, "calm": false},
+    {"name": "Vigil lamp", "body": "a red lamp shape whose flame height follows the day's warmth, verse under it", "holds": "flame height is the temperature within the day's range", "detail": "no chains or icon", "own": false, "ground": "#140303 #B3121B #F2E6DC #3A0A0A", "type": "rounded", "rows": "none", "fit": 3, "calm": false},
+    {"name": "Plain night card", "body": "near black ground, bone ink, one red accent for the weather icon and chart", "holds": "large temperature at top, verse below in serif", "detail": "no cross or motif", "own": false, "ground": "#0E0808 #F2E6DC #E0261B #2B1A1A", "type": "default", "rows": "hourly line in large", "fit": 4, "calm": true}
+  ]
+}
