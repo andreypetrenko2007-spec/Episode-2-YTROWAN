@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Style menu</title>
+<meta name="claude:search" content="A visual catalog of Claude skills laid out like a menu. Each skill is a card with a drawn preview, a short description, a ready-to-paste prompt and a Copy button, filtered by chips such as Design, Documents, Marketing and Research, with hearts for favorites. Warm espresso-brown page with a big amber title. Also called a skill library, prompt menu or skill picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#24160f;--bg2:#2e1d14;--card:#3a2519;--line:rgba(255,226,190,.12);
+  --ink:#f6eadb;--mute:rgba(246,234,219,.66);
+  --amber:#f5b73b;--lav:#b8b3f3;--lav2:#d9d6fb;--sky:#a9c8f0;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(1200px 600px at 80% -10%,rgba(245,183,59,.16),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(184,179,243,.08),transparent 60%)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+
+/* hero */
+header{padding:clamp(28px,5vw,64px) 0 20px}
+.kit{font:600 13px/1 Inter,sans-serif;color:var(--mute);margin:0 0 18px}
+h1{font:900 clamp(40px,7vw,76px)/1.02 "Inter Tight",sans-serif;color:var(--amber);margin:0;letter-spacing:-.02em}
+h1 em{font:400 1.08em/1 "Instrument Serif",serif;font-style:normal;color:#2a1f5c;background:var(--lav);padding:0 .14em .02em;border-radius:6px;letter-spacing:0;display:inline-block}
+.lede{max-width:62ch;margin:18px 0 0;font-size:17px;color:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;font-weight:600}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps b{width:22px;height:22px;border-radius:50%;background:var(--lav2);color:#2a1f5c;display:grid;place-items:center;font-size:12px}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:5;background:rgba(36,22,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 520px;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:14px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--amber);color:#2b1606;border-color:var(--amber)}
+.chip .n{opacity:.6;font-weight:500;margin-left:4px}
+#q{flex:1 1 220px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:16px;padding:0 14px}
+#q::placeholder{color:var(--mute)}
+
+/* sections */
+section{padding:34px 0 8px}
+section h2{font:800 clamp(24px,3vw,32px)/1.1 "Inter Tight",sans-serif;margin:0;color:var(--amber);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section h2 small{font:500 13px/1 "JetBrains Mono",monospace;color:var(--mute)}
+section > p{margin:6px 0 18px;color:var(--mute);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:18px}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:9px}
+.card.off{background:linear-gradient(180deg,#33241b,#2b1d15);border-style:dashed}
+.th{position:relative;aspect-ratio:4/4.4;border-radius:11px;overflow:hidden}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,12,8,.55);display:grid;place-items:center;z-index:3}
+.fav svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+.fav[aria-pressed=true] svg{fill:#ff6b6b;stroke:#ff6b6b}
+.tag{position:absolute;left:8px;bottom:8px;z-index:3;font:500 12px/1 "JetBrains Mono",monospace;background:rgba(20,12,8,.62);color:#fff;padding:5px 7px;border-radius:6px}
+.card h3{margin:2px 2px 0;font:800 17px/1.2 "Inter Tight",sans-serif;color:var(--ink)}
+.sk{align-self:flex-start;margin:0 2px;font:500 12px/1.3 "JetBrains Mono",monospace;background:var(--sky);color:#14223a;padding:3px 7px;border-radius:5px;overflow-wrap:anywhere}
+.card.off .sk{background:#e9d9c6;color:#3a2519}
+.card p{margin:0 2px;font-size:14px;line-height:1.45;color:var(--mute)}
+.pr{margin:auto 2px 0;font:400 13px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:9px 10px;overflow-wrap:anywhere}
+.cp{align-self:flex-start;margin:0 2px;min-height:36px;padding:0 14px;border-radius:8px;border:0;background:var(--lav);color:#241a52;font-weight:700;font-size:14px}
+.cp.ok{background:#9be3b5;color:#0f3a20}
+.need{margin:0 2px;font-size:13px;color:#f0c98a}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+
+/* thumbnail art — tones */
+.t-amber{background:linear-gradient(160deg,#f7c75a,#c9781e)}
+.t-ember{background:linear-gradient(160deg,#6b3a1c,#2a160c)}
+.t-lav{background:linear-gradient(160deg,#dcd9fb,#a39ded)}
+.t-sky{background:linear-gradient(160deg,#d6e6fa,#8fb3e6)}
+.t-rose{background:linear-gradient(160deg,#f7c9b8,#d9826a)}
+.t-moss{background:linear-gradient(160deg,#e9e2b0,#b7a453)}
+.th i{position:absolute;font-style:normal}
+.sh{box-shadow:0 10px 22px rgba(30,12,2,.35)}
+/* paper */
+.paper{left:22%;top:12%;width:56%;height:72%;background:#fffaf2;border-radius:5px;padding:12% 10%}
+.paper b{display:block;height:5px;border-radius:3px;background:#d9cbb8;margin:0 0 7px}
+.paper b.h{height:9px;background:#3a2519;width:70%;margin-bottom:11px}
+.paper b.a{background:var(--amber)}
+.back{left:30%;top:8%;width:56%;height:72%;background:#f1e6d6;border-radius:5px;transform:rotate(7deg)}
+/* window */
+.win{left:9%;top:14%;width:82%;height:64%;background:#fffaf2;border-radius:7px;overflow:hidden}
+.win u{display:block;height:13%;background:#3a2519;position:relative}
+.win u::before{content:"";position:absolute;left:6%;top:38%;width:6px;height:6px;border-radius:50%;background:#ff8a6b;box-shadow:10px 0 #f5b73b,20px 0 #9be3b5}
+.win s{display:block;margin:7% 8% 0;height:24%;border-radius:4px;background:linear-gradient(120deg,var(--amber),#e9843a)}
+.win em{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin:6% 8%;height:28%}
+.win em::before,.win em::after,.win em span{content:"";background:#eadcc8;border-radius:4px}
+.dark{background:#1d1410}.dark u{background:#0e0907}
+.code{padding:10% 8% 0}
+.code b{display:block;height:5px;border-radius:3px;margin:0 0 7px}
+/* slides fan */
+.sl{width:46%;aspect-ratio:16/10;background:#fffaf2;border-radius:5px;top:30%;padding:5%}
+.sl b{display:block;height:5px;border-radius:2px;background:#3a2519;width:60%}
+.sl s{display:block;margin-top:9%;height:40%;border-radius:3px;background:var(--lav)}
+/* bars */
+.bars{left:12%;right:12%;bottom:22%;height:52%;display:flex;align-items:flex-end;gap:7%}
+.bars b{flex:1;border-radius:4px 4px 0 0;background:#fffaf2}
+.bars b:nth-child(3){background:#3a2519}
+/* sheet */
+.sheet{left:12%;top:16%;width:76%;height:62%;background:#fffaf2;border-radius:5px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:2px;padding:2px;background-color:#d8cab5}
+.sheet b{background:#fffaf2}.sheet b.k{background:#e8f4dd}.sheet b.h{background:#3a2519}
+/* phone */
+.ph{left:30%;top:8%;width:40%;height:80%;background:#1a110c;border-radius:16px;padding:9% 5%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:6%}
+.ph b{aspect-ratio:1;border-radius:7px;background:var(--amber)}
+.ph b.w{grid-column:span 2;aspect-ratio:2.1;background:var(--lav)}
+.ph b:nth-child(3){background:#9be3b5}.ph b:nth-child(4){background:var(--sky)}
+/* bubbles */
+.bub{padding:7px 10px;border-radius:12px;font:600 12px/1.2 Inter,sans-serif;max-width:64%}
+/* envelope */
+.env{width:52%;aspect-ratio:1.5;background:#fffaf2;border-radius:5px;overflow:hidden}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,#e6d6c0 50%),linear-gradient(to bottom left,transparent 49.5%,#e6d6c0 50%);background-size:50% 60%;background-repeat:no-repeat;background-position:left top,right top}
+/* magnifier */
+.lens{width:42%;aspect-ratio:1;border-radius:50%;border:7px solid #3a2519;background:rgba(255,250,242,.55)}
+.handle{width:9%;height:26%;background:#3a2519;border-radius:5px;transform:rotate(-45deg)}
+/* big glyph */
+.gly{inset:0;display:grid;place-items:center;font:900 clamp(40px,9vw,64px)/1 "Inter Tight",sans-serif;color:#fffaf2;text-shadow:0 6px 18px rgba(40,15,0,.35)}
+.ser{font-family:"Instrument Serif",serif;font-weight:400}
+/* video */
+.vid{left:27%;top:8%;width:46%;height:80%;border-radius:12px;background:linear-gradient(180deg,#5a3520,#1d110a);overflow:hidden}
+.vid::after{content:"";position:absolute;left:50%;top:42%;transform:translate(-30%,-50%);border-left:20px solid #fffaf2;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.cap{left:31%;width:38%;top:66%;height:9%;border-radius:4px;background:var(--amber)}
+.sun{width:38%;aspect-ratio:1;border-radius:50%;background:#fff3c4;left:31%;top:16%;box-shadow:0 0 0 12px rgba(255,243,196,.3)}
+.hz{left:0;right:0;top:52%;bottom:0;background:linear-gradient(180deg,#c9781e,#7a3f14)}
+.shield{left:30%;top:16%;width:40%;height:58%;background:#3a2519;border-radius:12px 12px 50% 50%/12px 12px 46% 46%}
+.tick{left:42%;top:34%;width:16%;height:9%;border-left:6px solid #9be3b5;border-bottom:6px solid #9be3b5;transform:rotate(-45deg)}
+.cur{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:22px solid #1a110c;transform:rotate(-30deg)}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+@media(max-width:600px){.th{aspect-ratio:16/10}}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kit">Claude skill kit · Your skills, in one place</p>
+  <h1>The Style <em>menu.</em></h1>
+  <p class="lede">Every skill Claude can use for you, drawn as a card. Find one you like, copy its prompt, and paste it into Claude with your file, page or idea. Each prompt calls the exact skill that does the job.</p>
+  <ol class="steps"><li><b>1</b>Pick a style</li><li><b>2</b>Copy the prompt</li><li><b>3</b>Paste it into Claude with your project</li></ol>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter skills"></div>
+  <input id="q" type="search" placeholder="Search skills" aria-label="Search skills" autocomplete="off">
+</div></div>
+
+<main class="wrap" id="list"></main>
+<footer class="wrap">Cards under “Get more” are skills you have not installed yet. Ask Claude to add one and it shows up in your menu next time. Hearts are saved in this browser only.</footer>
+
+<script>
+{
+const T = {
+  page:  t=>`<i class="win sh"><u></u><s></s><em><span></span></em></i>`,
+  doc:   t=>`<i class="back sh"></i><i class="paper sh"><b class="h"></b><b></b><b style="width:86%"></b><b></b><b class="a" style="width:52%"></b><b></b><b style="width:70%"></b></i>`,
+  pdf:   t=>`<i class="back sh"></i><i class="paper sh"><b class="h"></b><b></b><b style="width:80%"></b><b></b><b style="width:60%"></b></i><i class="sh" style="right:14%;bottom:16%;background:#e2483d;color:#fff;font:800 13px/1 Inter;padding:6px 8px;border-radius:5px">PDF</i>`,
+  slides:t=>`<i class="sl sh" style="left:6%;transform:rotate(-10deg)"><b></b><s></s></i><i class="sl sh" style="left:48%;transform:rotate(10deg)"><b></b><s style="background:var(--amber)"></s></i><i class="sl sh" style="left:27%;top:22%"><b></b><s style="background:#9be3b5"></s></i>`,
+  sheet: t=>`<i class="sheet sh">${'<b class="h"></b>'.repeat(4)}${Array.from({length:20},(_,i)=>`<b class="${i%7==2?'k':''}"></b>`).join('')}</i>`,
+  chart: t=>`<i class="bars"><b style="height:38%"></b><b style="height:62%"></b><b style="height:94%"></b><b style="height:54%"></b><b style="height:74%"></b></i>`,
+  mail:  t=>`<i class="env sh" style="left:10%;top:12%;transform:rotate(-8deg)"></i><i class="env sh" style="left:30%;top:34%"></i><i class="env sh" style="left:42%;top:58%;transform:rotate(7deg)"></i>`,
+  search:t=>`<i class="paper sh" style="left:12%;top:10%;width:52%"><b class="h"></b><b></b><b></b><b class="a"></b><b></b></i><i class="lens sh" style="left:42%;top:36%"></i><i class="handle" style="left:80%;top:70%"></i>`,
+  code:  t=>`<i class="win dark sh"><u></u><span class="code" style="display:block"><b style="width:40%;background:#f5b73b"></b><b style="width:70%;background:#b8b3f3;margin-left:12%"></b><b style="width:55%;background:#9be3b5;margin-left:12%"></b><b style="width:30%;background:#ff8a6b"></b><b style="width:62%;background:#a9c8f0;margin-left:12%"></b></span></i>`,
+  shield:t=>`<i class="shield sh"></i><i class="tick"></i>`,
+  phone: t=>`<i class="ph sh"><b class="w"></b><b></b><b></b><b></b></i>`,
+  chat:  t=>`<i class="bub sh" style="left:9%;top:18%;background:#fffaf2;color:#3a2519">Who can text me?</i><i class="bub sh" style="right:9%;top:42%;background:#3a2519;color:#fff">Only your list.</i><i class="bub sh" style="left:9%;top:66%;background:#9be3b5;color:#10331d">Approved ✓</i>`,
+  browser:t=>`<i class="win sh"><u></u><s style="background:var(--sky)"></s><em><span></span></em></i><i class="cur" style="left:58%;top:58%"></i>`,
+  desk:  t=>`<i class="win sh" style="top:12%;height:52%"><u></u><s style="height:30%;background:var(--lav)"></s></i><i class="sh" style="left:38%;top:66%;width:24%;height:10%;background:#3a2519"></i><i class="sh" style="left:24%;top:76%;width:52%;height:5%;border-radius:4px;background:#3a2519"></i><i class="cur" style="left:62%;top:40%"></i>`,
+  sun:   t=>`<i class="sun"></i><i class="hz"></i><i class="paper sh" style="left:20%;top:58%;width:60%;height:32%;padding:6% 8%"><b class="h" style="height:6px"></b><b></b><b class="a" style="width:60%"></b></i>`,
+  video: t=>`<i class="vid sh"></i><i class="cap"></i>`,
+  glyph: t=>`<i class="gly ${t.ser?'ser':''}">${t.g}</i>`,
+  canvas:t=>`<i class="sl sh" style="left:8%;top:14%;width:40%;aspect-ratio:3/4"><b></b><s style="height:60%"></s></i><i class="sl sh" style="left:52%;top:14%;width:40%;aspect-ratio:3/4"><b></b><s style="height:60%;background:var(--amber)"></s></i><i class="sl sh" style="left:30%;top:52%;width:40%;aspect-ratio:3/4"><b></b><s style="height:60%;background:#9be3b5"></s></i>`,
+  eye:   t=>`<i class="win sh"><u></u><s></s><em><span></span></em></i><i class="lens sh" style="left:34%;top:30%;width:34%"></i>`,
+};
+
+const CATS = [
+  ['design','Design & pages','Websites, screens, restyles and charts. Send a page or an idea and name the card.'],
+  ['docs','Documents & files','Word, PDF, slides, spreadsheets and living docs. Send the file or the outline.'],
+  ['mkt','Marketing & content','Posts, campaigns, emails and audits. Send the product, the audience and the goal.'],
+  ['research','Research & data','Deep dives, briefs and memory. Send the question.'],
+  ['web','Browser & computer','Claude works in your browser or on your desktop for you.'],
+  ['phone','Phone & widgets','Home Screen widgets and iMessage settings.'],
+  ['build','Build & code','Make new skills and check your code.'],
+  ['more','Get more','Skills you can still install to make this menu bigger. Some need an account with that service.'],
+];
+
+const S = [
+  // design
+  {c:'design',k:'page',t:'amber',out:'Website',n:'Studio-grade page',s:'frontend-design',d:'A bold, intentional look for a new page or a restyle. No template feel: real type, colour and layout choices.',p:'Use the frontend-design skill to restyle this page so it looks like work from a good studio.'},
+  {c:'design',k:'canvas',t:'lav',out:'Design canvas',n:'Design on a canvas',s:'superdesign',d:'Design screens, flows, posters or a deck on a canvas and compare versions from several models side by side.',p:'Use the superdesign skill to design three directions for this screen and compare them.'},
+  {c:'design',k:'chart',t:'sky',out:'Chart',n:'Clean charts',s:'dataviz',d:'Charts, stat tiles and dashboards that read as one system, with colours checked for light and dark.',p:'Use the dataviz skill to turn this data into one clear chart with a headline finding.'},
+  {c:'design',k:'eye',t:'rose',out:'Preview',n:'See it like you do',s:'artifact-emulator',d:'Claude opens your page, deck or design the way you would and checks how it actually looks.',p:'Use the artifact-emulator skill to look at my page on a phone and tell me what looks off.'},
+  // docs
+  {c:'docs',k:'doc',t:'lav',out:'Living doc',n:'Shareable doc',s:'docs',d:'An editable doc people can comment on. Exports to Word, PDF, Markdown or Google Docs.',p:'Use the docs skill to write this up as a doc I can share and comment on.'},
+  {c:'docs',k:'doc',t:'sky',out:'Word file',n:'Word document',s:'docx',d:'A real .docx with headings, tables, images and tracked changes. Can fill in your template.',p:'Use the docx skill to turn these notes into a formatted Word document.'},
+  {c:'docs',k:'pdf',t:'rose',out:'PDF',n:'PDF toolbox',s:'pdf',d:'Read, merge, split, rotate, watermark, fill forms or OCR a scan. Also makes new PDFs.',p:'Use the pdf skill to merge these files into one PDF and add page numbers.'},
+  {c:'docs',k:'slides',t:'amber',out:'PowerPoint',n:'Slide deck',s:'pptx',d:'A .pptx deck from an outline, or edits to one you already have, templates included.',p:'Use the pptx skill to make a 10-slide deck from this outline.'},
+  {c:'docs',k:'sheet',t:'moss',out:'Excel',n:'Spreadsheet',s:'xlsx',d:'Clean up, chart and add formulas to .xlsx or .csv files, or build a new one from scratch.',p:'Use the xlsx skill to clean this CSV and add a monthly totals sheet with a chart.'},
+  {c:'docs',k:'glyph',g:'G',t:'sky',out:'Google file',n:'Google Docs, Sheets, Slides',s:'google-workspace',d:'Make or change files right in your Google Drive.',p:'Use the google-workspace skill to add a summary tab to my Google Sheet.'},
+  // marketing
+  {c:'mkt',k:'doc',t:'amber',out:'Blog · social',n:'Content creation',s:'marketing:content-creation',d:'Blog posts, social posts, newsletters, landing pages and press releases, formatted for each channel.',p:'Use the marketing:content-creation skill to write an Instagram caption and a short blog post about this.'},
+  {c:'mkt',k:'glyph',g:'Aa',ser:1,t:'lav',out:'Draft',n:'Draft content',s:'marketing:draft-content',d:'Headline and subject-line options plus SEO notes, adapted to one platform and voice.',p:'Use the marketing:draft-content skill to give me five headline options for this post.'},
+  {c:'mkt',k:'mail',t:'rose',out:'Email flow',n:'Email sequence',s:'marketing:email-sequence',d:'Multi-email flows with full copy, timing, branching and exit rules.',p:'Use the marketing:email-sequence skill to write a 5-email welcome series.'},
+  {c:'mkt',k:'sheet',t:'sky',out:'Campaign brief',n:'Campaign plan',s:'marketing:campaign-plan',d:'Objectives, audience, channels, a week-by-week calendar and success metrics.',p:'Use the marketing:campaign-plan skill to plan a 4-week launch for this product.'},
+  {c:'mkt',k:'search',t:'moss',out:'SEO audit',n:'SEO audit',s:'marketing:seo-audit',d:'Keywords, on-page checks, content gaps and a list of quick wins.',p:'Use the marketing:seo-audit skill to audit my site and list the quick wins.'},
+  {c:'mkt',k:'glyph',g:'vs',ser:1,t:'ember',out:'Battlecard',n:'Competitive brief',s:'marketing:competitive-brief',d:'How you compare to competitors and the angles nobody has claimed yet.',p:'Use the marketing:competitive-brief skill to compare me with these three competitors.'},
+  {c:'mkt',k:'shield',t:'lav',out:'Review',n:'Brand review',s:'marketing:brand-review',d:'Checks a draft against your voice and style guide, with before-and-after fixes.',p:'Use the marketing:brand-review skill to check this draft against my brand voice.'},
+  {c:'mkt',k:'chart',t:'amber',out:'Report',n:'Performance report',s:'marketing:performance-report',d:'Metrics, trends, wins and misses, and what to do next period.',p:'Use the marketing:performance-report skill to summarise last month’s numbers.'},
+  // research
+  {c:'research',k:'search',t:'sky',out:'Report',n:'Deep research',s:'deep-research',d:'Researches a topic across many sources and writes it up as one clear report.',p:'Use the deep-research skill to compare the best options for this and recommend one.'},
+  {c:'research',k:'sun',t:'amber',out:'Daily brief',n:'Morning brief',s:'morning',d:'Your day as a styled page, or set up to arrive every weekday.',p:'Use the morning skill to show me my morning brief.'},
+  {c:'research',k:'glyph',g:'↺',t:'lav',out:'Memory',n:'Import memory',s:'import-memory',d:'Bring your saved memory over from another AI assistant.',p:'Use the import-memory skill to import this memory export.'},
+  // web
+  {c:'web',k:'browser',t:'amber',out:'Chrome',n:'Claude in Chrome',s:'chrome-browser',d:'Works in your real Chrome with your own sign-ins, in a new tab.',p:'Use the chrome-browser skill to open this site and collect the prices into a table.'},
+  {c:'web',k:'browser',t:'lav',out:'App browser',n:'Built-in browser',s:'built-in-browser',d:'The browser pane inside the Claude desktop app, with sign-ins that persist.',p:'Use the built-in-browser skill to preview my page and check the links work.'},
+  {c:'web',k:'desk',t:'sky',out:'Desktop',n:'Computer use',s:'computer-use',d:'Clicks and types in desktop apps like Notes or Finder for you.',p:'Use the computer-use skill to make a new note with this list.'},
+  // phone
+  {c:'phone',k:'phone',t:'amber',out:'iPhone widget',n:'iPhone widget',s:'iphone-widget-builder',d:'A Home or Lock Screen widget for the Claude app on iPhone or iPad.',p:'Use the iphone-widget-builder skill to make a widget showing my water count for today.'},
+  {c:'phone',k:'phone',t:'moss',out:'Android widget',n:'Android widget',s:'android-widget-builder',d:'A Home Screen widget for the Claude app on Android.',p:'Use the android-widget-builder skill to make a countdown widget.'},
+  {c:'phone',k:'chat',t:'lav',out:'iMessage',n:'iMessage access',s:'imessage:access',d:'Approve pairings and choose who can message Claude.',p:'Use the imessage:access skill to show me who is allowed to text Claude.'},
+  {c:'phone',k:'chat',t:'sky',out:'iMessage',n:'iMessage setup',s:'imessage:configure',d:'Check the iMessage channel is set up and why texts may not arrive.',p:'Use the imessage:configure skill to check my iMessage setup.'},
+  // build
+  {c:'build',k:'glyph',g:'+',t:'amber',out:'New skill',n:'Skill creator',s:'skill-creator',d:'Turn something you do often into your own skill, then test and improve it.',p:'Use the skill-creator skill to make a skill that edits my videos in this style.'},
+  {c:'build',k:'code',t:'ember',out:'Review',n:'Code review',s:'code-review',d:'Finds real bugs in your current changes or a pull request.',p:'Use the code-review skill to review my latest changes.'},
+  {c:'build',k:'shield',t:'rose',out:'Security',n:'Security review',s:'security-review',d:'Checks your changes for security problems before you ship.',p:'Use the security-review skill on this branch.'},
+  {c:'build',k:'code',t:'lav',out:'Cleanup',n:'Simplify',s:'simplify',d:'Tidies the code you just changed: less repetition, clearer structure.',p:'Use the simplify skill to clean up what I just changed.'},
+  // get more (not installed)
+  {c:'more',off:1,k:'video',t:'ember',out:'Reels · Shorts',n:'Vertical shorts and reels',s:'VideoDB: vertical-shorts-and-reels',d:'Cut long videos into vertical clips, add subtitles, transcribe and search footage.',p:'Install the VideoDB plugin, then cut my video into three vertical reels with subtitles.',need:'Needs a VideoDB account (uses credits).'},
+  {c:'more',off:1,k:'video',t:'amber',out:'MP4',n:'AI video editor',s:'ManyMotions: video-editing',d:'Cut shots on a multi-track timeline with trims, transitions and burned-in captions, then export an MP4.',p:'Install the ManyMotions video editor plugin, then edit these clips into a 30-second reel.',need:'Needs a ManyMotions account.'},
+  {c:'more',off:1,k:'video',t:'lav',out:'MP4',n:'Clip editing studio',s:'Clip Editing Studio: library-video-edit',d:'Trim and edit a video with cuts, transitions and effects, saved as an MP4.',p:'Install Clip Editing Studio, then trim my clip and add a fade between scenes.',need:'Works with a MegaScenes library.'},
+  {c:'more',off:1,k:'canvas',t:'sky',out:'Thumbnail · video',n:'Codesign',s:'Codesign: animate, video-thumbnail-template',d:'Editable designs, animations, video thumbnails and launch videos. Opens Photoshop, InDesign and PowerPoint files.',p:'Install the Codesign plugin, then make a YouTube thumbnail for this video.',need:'Runs on your own computer.'},
+  {c:'more',off:1,k:'slides',t:'rose',out:'Launch posts',n:'Launch posts',s:'posts.design: og-image, x-header',d:'Launch posts, OG images, X headers and video plans from 1,000+ real brand examples.',p:'Install posts.design, then plan launch posts for my new page.',need:'Needs a posts.design account (free tier).'},
+  {c:'more',off:1,k:'eye',t:'moss',out:'Design check',n:'Design checker',s:'Vibe Coded Design Checker',d:'Checks any site’s layout, colour, type, mobile and accessibility, and drafts fixes.',p:'Install the Vibe Coded Design Checker, then check my dashboard pages.'},
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('style-menu-favs') || '[]'); } catch (e) {}
+const saveFavs = () => { try { localStorage.setItem('style-menu-favs', JSON.stringify(favs)); } catch (e) {} };
+
+const h = window.claude?.hot;
+let state = { f: 'all', q: '' };
+
+const card = (x, i) => `
+<article class="card${x.off ? ' off' : ''}">
+  <div class="th t-${x.t}">${T[x.k](x)}
+    <button class="fav" data-fav="${esc(x.s)}" aria-pressed="${favs.includes(x.s)}" aria-label="Favorite ${esc(x.n)}">${heart}</button>
+    <span class="tag">${esc(x.out)}</span>
+  </div>
+  <h3>${esc(x.n)}</h3>
+  <span class="sk">${x.off ? 'Not installed · ' : 'Skill: '}${esc(x.s)}</span>
+  <p>${esc(x.d)}</p>
+  ${x.need ? `<p class="need">${esc(x.need)}</p>` : ''}
+  <div class="pr">${esc(x.p)}</div>
+  <button class="cp" data-cp="${i}">Copy</button>
+</article>`;
+
+function match(x) {
+  const q = state.q.trim().toLowerCase();
+  if (state.f === 'fav' && !favs.includes(x.s)) return false;
+  if (!['all', 'fav'].includes(state.f) && x.c !== state.f) return false;
+  return !q || [x.n, x.s, x.d, x.out].join(' ').toLowerCase().includes(q);
+}
+
+function render() {
+  const chips = [['all', 'All', S.length], ['fav', '♥ Favorites', favs.length], ...CATS.map(([id, n]) => [id, n, S.filter(x => x.c === id).length])];
+  $('chips').innerHTML = chips.map(([id, n, c]) => `<button class="chip" data-f="${id}" aria-pressed="${state.f === id}">${n}<span class="n">${c}</span></button>`).join('');
+  let html = '';
+  for (const [id, n, d] of CATS) {
+    const items = S.map((x, i) => [x, i]).filter(([x]) => x.c === id && match(x));
+    if (!items.length) continue;
+    html += `<section id="${id}"><h2>${n}<small>${items.length} ${items.length === 1 ? 'style' : 'styles'}</small></h2><p>${d}</p><div class="grid">${items.map(([x, i]) => card(x, i)).join('')}</div></section>`;
+  }
+  $('list').innerHTML = html || `<p class="empty">${state.f === 'fav' ? 'Tap a heart on any card to keep it here.' : 'No skill matches that search.'}</p>`;
+}
+
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  state.f = b.dataset.f; render(); h?.snapshot(() => state);
+});
+$('q').addEventListener('input', e => { state.q = e.target.value; render(); h?.snapshot(() => state); });
+$('list').addEventListener('click', async e => {
+  const f = e.target.closest('[data-fav]');
+  if (f) {
+    const s = f.dataset.fav;
+    favs = favs.includes(s) ? favs.filter(v => v !== s) : [...favs, s];
+    saveFavs();
+    if (state.f === 'fav') render();
+    else { f.setAttribute('aria-pressed', favs.includes(s)); render(); }
+    return;
+  }
+  const c = e.target.closest('[data-cp]');
+  if (c) {
+    const text = S[+c.dataset.cp].p;
+    try { await navigator.clipboard.writeText(text); c.textContent = 'Copied'; }
+    catch (err) {
+      const r = document.createRange(); r.selectNodeContents(c.previousElementSibling);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); c.textContent = 'Selected, press Copy';
+    }
+    c.classList.add('ok');
+    setTimeout(() => { c.textContent = 'Copy'; c.classList.remove('ok'); }, 1600);
+  }
+});
+addEventListener('claude:export', e => e.detail.setRows('#list', S.map(x => ({
+  Section: CATS.find(c => c[0] === x.c)[1], Name: x.n, Skill: x.s, Makes: x.out, What: x.d,
+  Prompt: x.p, Installed: x.off ? 'No' : 'Yes', Favorite: favs.includes(x.s) ? 'Yes' : ''
+}))));
+
+const start = d => { state = { f: d?.f || 'all', q: d?.q || '' }; $('q').value = state.q; render(); };
+h?.ready ? h.ready(start) : start(h?.data ?? {});
+}
+</script>
+</body>
+</html>
