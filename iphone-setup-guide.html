@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iPhone home screen setup</title>
-<meta name="claude:search" content="A step-by-step guide for building a monochrome, soft-minimal Orthodox Christian iPhone home screen with a guardian angel wallpaper: wallpaper, widgets and app icons. Each step has a checkbox to track progress and copy-ready AI image prompts. It looks like a quiet black-and-white editorial page with an iPhone mock-up. Also: iOS aesthetic setup, home screen makeover, custom app icons tutorial.">
+<meta name="claude:search" content="A step-by-step guide for building a monochrome, soft-minimal Orthodox Christian iPhone home screen with a wallpaper of a guardian angel holding a sword behind an Orthodox cross: wallpaper, widgets and app icons. Each step has a checkbox to track progress and copy-ready AI image prompts. It looks like a quiet black-and-white editorial page with an iPhone mock-up. Also: iOS aesthetic setup, home screen makeover, custom app icons tutorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -116,7 +116,7 @@ footer button{margin-top:10px}
       </div>
       <p class="verse">“For He shall give His angels charge over thee.” Psalm 91:11</p>
     </div>
-    <div class="phone" role="img" aria-label="Mock-up of the finished home screen: an Orthodox cross and a guardian angel on a misty horizon, a clock and calendar widget, a verse widget, monochrome icons and a dock">
+    <div class="phone" role="img" aria-label="Mock-up of the finished home screen: an Orthodox cross with a large guardian angel holding a sword behind it on a misty horizon, a clock and calendar widget, a verse widget, monochrome icons and a dock">
       <div class="screen">
         <svg class="wall" viewBox="0 0 300 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -131,13 +131,22 @@ footer button{margin-top:10px}
           <path d="M0 500 C60 488 110 492 150 486 C200 480 250 490 300 484 L300 650 L0 650Z" fill="#1d1d1c"/>
           <path d="M0 530 C80 515 160 522 300 510 L300 650 L0 650Z" fill="#111"/>
           <filter id="soft"><feGaussianBlur stdDeviation=".35"/></filter>
-          <g opacity=".62" filter="url(#soft)" fill="#f2f0ec">
-            <path d="M95 432 C88 416 76 400 57 391 Q63 399 60 406 Q68 409 65 415 Q74 417 72 423 Q81 425 80 431 Q87 433 89 440Z"/>
-            <path d="M101 432 C108 416 120 400 139 391 Q133 399 136 406 Q128 409 131 415 Q122 417 124 423 Q115 425 116 431 Q109 433 107 440Z"/>
-            <circle cx="98" cy="419.5" r="5.2"/>
-            <path d="M92 428 Q98 426 104 428 C106 448 110 470 114 488 L82 488 C86 470 90 448 92 428Z"/>
+          <radialGradient id="back" cx=".53" cy=".6" r=".35"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bdbbb6"/></linearGradient>
+          <linearGradient id="robe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9a7a2"/><stop offset=".45" stop-color="#f2f0ec"/><stop offset="1" stop-color="#8e8c88"/></linearGradient>
+          <rect width="300" height="650" fill="url(#back)"/>
+          <g filter="url(#soft)" opacity=".9">
+            <path d="M153 404 C138 380 108 348 50 314 Q60 330 56 340 Q69 350 64 360 Q79 368 74 378 Q91 384 88 394 Q105 398 104 408 Q121 410 122 419 Q135 419 140 428Z" fill="url(#wing)" opacity="0.55"/><path d="M 167 404 C 182 380 212 348 270 314 Q 260 330 264 340 Q 251 350 256 360 Q 241 368 246 378 Q 229 384 232 394 Q 215 398 216 408 Q 199 410 198 419 Q 185 419 180 428 Z" fill="url(#wing)" opacity="0.55"/><path d="M153 402 C140 382 116 360 82 340 Q90 352 86 360 Q99 367 96 376 Q111 382 108 391 Q124 394 124 403 Q137 404 141 414Z" fill="url(#wing)" opacity="0.75"/><path d="M 167 402 C 180 382 204 360 238 340 Q 230 352 234 360 Q 221 367 224 376 Q 209 382 212 391 Q 196 394 196 403 Q 183 404 179 414 Z" fill="url(#wing)" opacity="0.75"/><path d="M154 400 C144 386 130 374 112 364 Q117 372 114 378 Q125 383 123 390 Q135 394 134 401 Q143 402 146 409Z" fill="url(#wing)" opacity="0.95"/><path d="M 166 400 C 176 386 190 374 208 364 Q 203 372 206 378 Q 195 383 197 390 Q 185 394 186 401 Q 177 402 174 409 Z" fill="url(#wing)" opacity="0.95"/>
+            <path d="M146 396 Q160 390 174 396 C178 425 184 460 190 488 L130 488 C136 460 142 425 146 396Z" fill="url(#robe)"/>
+            <path d="M152 410 C150 440 146 466 142 488M160 404 V488M168 410 C170 440 174 466 178 488" stroke="#8e8c88" stroke-width=".7" fill="none" opacity=".7"/>
+            <path d="M172 398 C178 402 184 406 188 410 L185 414 C179 410 174 406 170 404Z" fill="#d9d7d2"/>
+            <path d="M188 400 v12" stroke="#5f5d59" stroke-width="2.4"/>
+            <path d="M181 413.5 h14" stroke="#5f5d59" stroke-width="2"/>
+            <path d="M186.6 415 h2.8 l-0.2 66 -1.2 5 -1.2 -5Z" fill="#fbfaf8" stroke="#6b6a66" stroke-width=".5"/>
+            <circle cx="160" cy="384" r="7" fill="#e6e4df"/>
+            <path d="M153 386 C154 378 166 376 168 384 C166 380 156 379 153 386Z" fill="#8e8c88"/>
           </g>
-          <ellipse cx="98" cy="411.5" rx="7" ry="2.2" fill="none" stroke="#f2f0ec" stroke-width=".9" opacity=".8"/>
+          <ellipse cx="160" cy="375" rx="11" ry="3.2" fill="none" stroke="#ffffff" stroke-width="1" opacity=".85"/>
           <g fill="#0e0e0e"><rect x="158" y="396" width="4.5" height="92"/><rect x="151" y="405" width="18.5" height="3"/><rect x="143" y="418" width="34.5" height="4"/><path d="M150 450 L171 458 L171 461.5 L150 453.5Z"/></g>
           <rect width="300" height="650" filter="url(#grain)"/>
         </svg>
@@ -151,7 +160,6 @@ footer button{margin-top:10px}
             <div class="w-sm"><q>Trust in the Lord with all your heart.</q><small>Proverbs 3:5</small></div>
             <div class="grid4" id="miniIcons"></div>
           </div>
-          <div class="icons" id="icons"></div>
           <div class="glass dock" id="dock"></div>
         </div>
       </div>
@@ -239,20 +247,20 @@ Always keep every asset consistent with this system. If a request would break it
 
 Make three separate images:
 
-Concept A (Cross and guardian angel): a thin, minimal Orthodox cross silhouette (three bars: a short top bar, the main crossbar, and a slanted lower footrest bar with the left end higher) standing on a quiet horizon. Beside it stands a tall guardian angel, rendered as soft luminous light and mist rather than a solid figure: a calm face turned toward the cross, a faint halo, long robe, and large wings raised protectively. Soft diffused sunrise glow behind both. Charcoal gradient sky fading to pale gray. Vast negative space. Reverent, Byzantine-inspired, but modern and minimal.
+Concept A (Big guardian angel behind the cross): a hyper-realistic, photographic scene. In the foreground, a thin, minimal Orthodox cross silhouette (three bars: a short top bar, the main crossbar, and a slanted lower footrest bar with the left end higher) stands on a quiet horizon. Directly behind it towers a huge guardian angel, Archangel Michael style, many times taller than the cross: a strong, calm face looking down, a fine halo ring, a flowing robe with realistic fabric folds, and enormous wings spread wide across the whole frame, every feather sharply detailed. He holds a long, gleaming sword point-down in front of him with both hands on the hilt, as if guarding the cross. He is backlit by a soft sunrise glow, with light rays and fog, so he reads as half light, half solid. Shot like a cinematic photograph: 85mm lens, shallow depth of field, volumetric light, ultra-detailed, 8K. Reverent, powerful, protective, modern and minimal.
 
 Concept B (Scripture typography): the text "Be still, and know that I am God." set in an elegant serif in the lower third, with a small caps reference "PSALM 46:10" below it. Textured charcoal stone background, subtle vignette.
 
-Concept C (Guardian angel close-up): a black-and-white Orthodox-icon-inspired guardian angel, shoulders and spread wings filling the lower half, a gentle face with a fine halo ring, a small Orthodox three-bar cross held in one hand. Soft fog, film grain, the upper half left almost empty. Quiet, sacred, minimal.
+Concept C (Guardian angel close-up): a hyper-realistic black-and-white guardian angel, shoulders and huge spread wings filling the lower half, a calm, strong face with a fine halo ring, both hands resting on the hilt of a long sword held point-down in front of him, a small Orthodox three-bar cross engraved on the crossguard. Photographic detail in every feather and fold. Soft fog, film grain, the upper half left almost empty. Quiet, sacred, minimal.
 
 COMPOSITION RULES FOR iPHONE
-- Keep the top 30% (clock and Dynamic Island) calm and low-detail so the lock screen clock stays legible.
+- Keep the top 30% (clock and Dynamic Island) calm and low-detail so the lock screen clock stays legible; the angel's head and wing tips may rise to just below it.
 - Keep the main subject in the center-lower area.
 - Keep the area behind the Home Screen icon grid soft and uniform, with low contrast and no busy detail, so icons and widgets stay readable.
 - No people's faces, no text near the edges, no watermarks, no logos.
 - Style: editorial, high-end, modern, calm. Ultra-clean, sharp detail, shallow depth of field, soft shadows.
 
-Avoid: color, neon, stained glass, ornate gold, cartoon, cherub babies, scary or dark angel, clutter, harsh contrast, text artifacts, a plain Latin cross, a footrest bar slanting the wrong way, extra arms or wings, watermark.</pre></div>
+Avoid: color, neon, stained glass, ornate gold, cartoon, illustration, painting, plastic CGI look, video-game armor, cherub babies, a small or distant angel, a bloody or violent sword, scary or dark angel, clutter, harsh contrast, text artifacts, a plain Latin cross, a footrest bar slanting the wrong way, extra arms or wings, watermark.</pre></div>
           <p class="tip">In Midjourney, paste only one concept at a time and add <b>--ar 9:19.5 --style raw</b> at the end.</p>
         </div></li>
       <li class="step" data-id="w2"><label><input type="checkbox" id="c-w2"><span>Pick one, then refine it</span></label>
@@ -261,7 +269,8 @@ Avoid: color, neon, stained glass, ornate gold, cartoon, cherub babies, scary or
           <ul>
             <li>“Make the top third darker and emptier so the clock pops.”</li>
             <li>“Move the cross and angel lower, about 60% down the image.”</li>
-            <li>“Make the angel more transparent, like light through fog.”</li>
+            <li>“Make the angel bigger: wings spanning the full width of the image, head just below the top third.”</li>
+            <li>“More photorealistic: real feather texture, natural light falloff, like a photograph of a statue in fog.”</li>
             <li>“The footrest bar must slant up on the left, like a traditional Orthodox cross.”</li>
             <li>“Add more grain, reduce contrast, warm the whites slightly.”</li>
             <li>“Make a dark-mode version: same scene at night, near-black sky.”</li>
@@ -274,7 +283,7 @@ Avoid: color, neon, stained glass, ornate gold, cartoon, cherub babies, scary or
         <div class="body">
           <ol>
             <li>Go to <span class="path">Settings › Wallpaper › Add New Wallpaper › Photos</span> and pick your image.</li>
-            <li>Pinch to place the cross and angel or verse below the clock. Tap the <b>⋯</b> button and turn <b>Depth Effect</b> off unless the angel's wings look good layered over the clock.</li>
+            <li>Pinch to place the cross and angel or verse below the clock. Tap the <b>⋯</b> button and turn <b>Depth Effect</b> off unless the angel's wings look good layered over the clock (with a big angel this often looks great).</li>
             <li>Tap the clock and choose the thinnest font weight in white or light gray.</li>
             <li>Tap <b>Add</b>, then <b>Customize Home Screen</b>. Use the same image, and turn <b>Blur</b> off.</li>
           </ol>
@@ -396,9 +405,8 @@ Keep 12% padding from every edge. No color, no clutter.</pre></div>
           <div class="layout" aria-label="Home screen layout plan">
             <div class="m">Clock + calendar (medium)</div>
             <div class="s">Verse (small)</div><div class="i">App</div><div class="i">App</div><div class="i">App</div><div class="i">App</div>
-            <div class="i">App</div><div class="i">App</div><div class="i">App</div><div class="i">App</div>
           </div>
-          <p>Leave the bottom rows empty so the cross and angel on the wallpaper show. Put 4 icons in the dock: Phone, Messages, Camera, Bible. Page two holds the large weather and stats widget and the rest of your apps.</p>
+          <p>Leave everything below that empty so the angel, sword and cross show in full. Icon labels over the pale wings are hard to read, so keep icons off them. Put 4 icons in the dock: Phone, Messages, Camera, Bible. Page two holds the large weather and stats widget and the rest of your apps.</p>
         </div></li>
       <li class="step" data-id="a2"><label><input type="checkbox" id="c-a2"><span>Set dark mode to change automatically</span></label>
         <div class="body"><p>Go to <span class="path">Settings › Display &amp; Brightness</span> and turn on <b>Automatic</b>. If you made a night wallpaper, tap <span class="path">Settings › Wallpaper</span> and use the <b>Appearance</b> option, or link it to a Focus.</p></div></li>
@@ -440,7 +448,6 @@ const G={
 };
 const tile=(k,l)=>`<div class="ic"><div class="tile"><svg viewBox="0 0 24 24">${G[k]}</svg></div>${l?`<span>${l}</span>`:''}</div>`;
 $('miniIcons').innerHTML=[['cal','Calendar'],['wx','Weather'],['photo','Photos'],['notes','Notes']].map(a=>tile(...a)).join('');
-$('icons').innerHTML=[['mail','Mail'],['map','Maps'],['music','Music'],['fit','Fitness'],['web','Safari'],['set','Settings'],['photo','Prayer'],['cal','Journal']].slice(0,4).map(a=>tile(...a)).join('');
 $('dock').innerHTML=['phone','msg','cam','bible'].map(k=>tile(k)).join('');
 
 /* live clock + calendar in mock-up */
@@ -455,7 +462,7 @@ const setRes=v=>document.querySelectorAll('.res').forEach(e=>e.textContent=v);
 
 /* single icon prompt */
 const apps=['Phone','Messages','Safari','Camera','Photos','Mail','Maps','Notes','Calendar','Clock','Weather','Music','Podcasts','Settings','Health','Wallet','Bible','Prayer journal','Guardian angel','Fitness','Books','Files','Spotify','Instagram','YouTube'];
-const hint={Phone:'a classic phone handset',Messages:'a speech bubble',Safari:'a compass',Camera:'a camera body with a round lens',Photos:'a framed landscape with a small sun',Mail:'an envelope',Maps:'a folded map',Notes:'a page with lines',Calendar:'a calendar page',Clock:'a round clock face',Weather:'a cloud with a small sun',Music:'a double music note',Podcasts:'a microphone with sound arcs',Settings:'two horizontal sliders',Health:'a heart outline',Wallet:'a wallet with a card',Bible:'a closed book with a small Orthodox three-bar cross on the cover','Prayer journal':'an open book with a ribbon bookmark','Guardian angel':'a simple angel with raised wings and a halo ring',Fitness:'a heartbeat line',Books:'an open book',Files:'a folder',Spotify:'three curved sound-wave arcs inside a circle',Instagram:'a rounded square camera outline with a circle lens',YouTube:'a rounded rectangle with a play triangle'};
+const hint={Phone:'a classic phone handset',Messages:'a speech bubble',Safari:'a compass',Camera:'a camera body with a round lens',Photos:'a framed landscape with a small sun',Mail:'an envelope',Maps:'a folded map',Notes:'a page with lines',Calendar:'a calendar page',Clock:'a round clock face',Weather:'a cloud with a small sun',Music:'a double music note',Podcasts:'a microphone with sound arcs',Settings:'two horizontal sliders',Health:'a heart outline',Wallet:'a wallet with a card',Bible:'a closed book with a small Orthodox three-bar cross on the cover','Prayer journal':'an open book with a ribbon bookmark','Guardian angel':'a simple angel with raised wings, a halo ring and a sword held point-down',Fitness:'a heartbeat line',Books:'an open book',Files:'a folder',Spotify:'three curved sound-wave arcs inside a circle',Instagram:'a rounded square camera outline with a circle lens',YouTube:'a rounded rectangle with a play triangle'};
 $('iconName').innerHTML=apps.map(a=>`<option>${a}</option>`).join('');
 const one=()=>{const n=$('iconName').value,d=$('iconVar').value==='dark';
   $('pr-one').textContent=`Using our icon rules, create ONE iOS app icon for "${n}": 1024x1024 px full-bleed square, no rounded corners. ${d?'Dark':'Light'} variant: ${d?'near-black (#0E0E0E) tile with an off-white (#F2F0EC)':'warm off-white (#F2F0EC) tile with a charcoal (#2B2B2B)'} minimal line glyph of ${hint[n]}. Same stroke weight, rounded caps and size (about 55% of the tile) as the icons before it. Optically centered, faint grain, faint top light. No text, no color, no shadow outside the tile.`;};
