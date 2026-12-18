@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "the next event from Google Calendar (title, time, how soon, Now while under way) and the coming events by day, each opening in Calendar",
+  "asked": "match the red angel wallpaper, icons and the Verse and Weather widget: dark blood red and near black ground, bone white ink, bright red accent, Orthodox Christian feel",
+  "theme": false,
+  "build": "meeting",
+  "things": ["church calendar page", "Orthodox three-bar cross", "vigil lamp", "bell tower clock", "prayer rope beads", "candle stand"],
+  "ideas": [
+    {"name": "Calendar page", "body": "a bone date block at the leading edge on a deep blood red ground, red day name over a big bone day number, the events beside it", "holds": "the date block holds today's date; the first row is the next event with its countdown in red", "detail": "no ornament, no glow, no texture", "own": false, "ground": "#1C0405 #2E0709 #F2E6DC #E8352A, dark twin #1C0405", "type": "default", "rows": "time in red monospaced digits, bone title, 1 or 2 lines", "fit": 5, "calm": false},
+    {"name": "Prayer rope", "body": "a vertical line of red beads down the leading edge, one bead per event, the bead of the next event filled bone", "holds": "bead position is the order of the day; filled bead is now or next", "detail": "no cross knot drawing", "own": false, "ground": "#140304 #F2E6DC #E8352A #3A0A0C", "type": "rounded", "rows": "bead, time, title", "fit": 3, "calm": false},
+    {"name": "Candle stand", "body": "a row of thin red candles across the top, one per day, their height the number of events that day", "holds": "candle height is how full each day is; rows below list the events", "detail": "no flames", "own": false, "ground": "#0E0808 #E8352A #F2E6DC #2B1A1A", "type": "default", "rows": "time and title", "fit": 3, "calm": false},
+    {"name": "Plain night card", "body": "near black ground, bone ink, one red accent for the next event's time", "holds": "next event big at top, list below", "detail": "no motif", "own": false, "ground": "#0E0808 #F2E6DC #E8352A #2B1A1A", "type": "default", "rows": "time and title", "fit": 4, "calm": true}
+  ]
+}

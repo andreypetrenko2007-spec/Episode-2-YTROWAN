@@ -1,0 +1,41 @@
+{
+ "skill": "ac03dee0.070ef9a1",
+ "harness": "1.1",
+ "name": "Calendar",
+ "prompt": "a widget showing my Google Calendar, in the style of my red angel wallpaper and icons",
+ "look": {
+  "level": 3,
+  "style": "Calendar page",
+  "idea": "Today's date, my next event and what follows",
+  "hero": "A bone calendar page with today, the next event beside it",
+  "archetype": "color-coded list",
+  "palette": "deep blood red ground, bone ink and paper, a red accent for the next event and the week's candles",
+  "type": "default"
+ },
+ "hosts": [
+  "www.google.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Google Calendar",
+  "tools": [
+   "list_events"
+  ],
+  "reads": [
+   "list_events"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 10
+  }
+ ]
+}
