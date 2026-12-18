@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iPhone home screen setup</title>
-<meta name="claude:search" content="A step-by-step guide for building a monochrome, soft-minimal Christian iPhone home screen: wallpaper, widgets and app icons. Each step has a checkbox to track progress and copy-ready AI image prompts. It looks like a quiet black-and-white editorial page with an iPhone mock-up. Also: iOS aesthetic setup, home screen makeover, custom app icons tutorial.">
+<meta name="claude:search" content="A step-by-step guide for building a monochrome, soft-minimal Orthodox Christian iPhone home screen with a guardian angel wallpaper: wallpaper, widgets and app icons. Each step has a checkbox to track progress and copy-ready AI image prompts. It looks like a quiet black-and-white editorial page with an iPhone mock-up. Also: iOS aesthetic setup, home screen makeover, custom app icons tutorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -109,14 +109,14 @@ footer button{margin-top:10px}
     <div>
       <h1>Build your monochrome iPhone home screen, one step at a time</h1>
       <p class="lead">Six phases, from generating the art to arranging it on your phone. Each prompt is ready to copy. Tick steps off as you go; your progress stays on this device.</p>
-      <p>The look: soft minimal, black and white only, single-color icons, glass widgets, and a modern Christian wallpaper.</p>
+      <p>The look: soft minimal, black and white only, single-color icons, glass widgets, and a modern Orthodox Christian wallpaper with a guardian angel.</p>
       <div class="prog" aria-live="polite">
         <div class="bar"><div class="fill" id="fill"></div></div>
         <small id="progTxt">0 of 0 steps done</small>
       </div>
-      <p class="verse">“Be still, and know that I am God.” Psalm 46:10</p>
+      <p class="verse">“For He shall give His angels charge over thee.” Psalm 91:11</p>
     </div>
-    <div class="phone" role="img" aria-label="Mock-up of the finished home screen: a cross on a misty horizon, a clock and calendar widget, a verse widget, monochrome icons and a dock">
+    <div class="phone" role="img" aria-label="Mock-up of the finished home screen: an Orthodox cross and a guardian angel on a misty horizon, a clock and calendar widget, a verse widget, monochrome icons and a dock">
       <div class="screen">
         <svg class="wall" viewBox="0 0 300 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
@@ -130,7 +130,15 @@ footer button{margin-top:10px}
           <rect width="300" height="650" fill="url(#glow)"/>
           <path d="M0 500 C60 488 110 492 150 486 C200 480 250 490 300 484 L300 650 L0 650Z" fill="#1d1d1c"/>
           <path d="M0 530 C80 515 160 522 300 510 L300 650 L0 650Z" fill="#111"/>
-          <g fill="#0e0e0e"><rect x="148" y="402" width="4.5" height="86"/><rect x="134" y="424" width="32.5" height="4"/></g>
+          <filter id="soft"><feGaussianBlur stdDeviation=".35"/></filter>
+          <g opacity=".62" filter="url(#soft)" fill="#f2f0ec">
+            <path d="M95 432 C88 416 76 400 57 391 Q63 399 60 406 Q68 409 65 415 Q74 417 72 423 Q81 425 80 431 Q87 433 89 440Z"/>
+            <path d="M101 432 C108 416 120 400 139 391 Q133 399 136 406 Q128 409 131 415 Q122 417 124 423 Q115 425 116 431 Q109 433 107 440Z"/>
+            <circle cx="98" cy="419.5" r="5.2"/>
+            <path d="M92 428 Q98 426 104 428 C106 448 110 470 114 488 L82 488 C86 470 90 448 92 428Z"/>
+          </g>
+          <ellipse cx="98" cy="411.5" rx="7" ry="2.2" fill="none" stroke="#f2f0ec" stroke-width=".9" opacity=".8"/>
+          <g fill="#0e0e0e"><rect x="158" y="396" width="4.5" height="92"/><rect x="151" y="405" width="18.5" height="3"/><rect x="143" y="418" width="34.5" height="4"/><path d="M150 450 L171 458 L171 461.5 L150 453.5Z"/></g>
           <rect width="300" height="650" filter="url(#grain)"/>
         </svg>
         <div class="island"></div>
@@ -205,7 +213,7 @@ DESIGN DIRECTION
 - Aesthetic: soft minimal, modern, masculine, calm, premium. Quiet confidence, not loud.
 - Palette: strictly monochrome. Use only warm off-white (#F2F0EC), soft light gray (#D9D7D2), mid gray (#8E8C88), charcoal (#2B2B2B), and near-black (#0E0E0E). No color accents. Keep the whites slightly warm so it feels soft, not clinical.
 - Texture: fine film grain, subtle paper or concrete texture, soft diffused light, gentle gradients between tones. No harsh outlines, no clutter.
-- Mood: faith, stillness, strength, humility. Think "morning light through a window", not "church bulletin".
+- Mood: Orthodox Christian faith, stillness, strength, humility, protection. Whenever a cross appears, it is the Orthodox three-bar cross (short top bar, main crossbar, and a slanted lower footrest bar whose left end is higher). Think "morning light through a window", not "church bulletin".
 - Typography: one refined sans-serif for UI text (SF Pro / Inter style) and one elegant serif (Cormorant, Playfair, or Canela style) for scripture and quotes only. Wide letter-spacing on small caps labels. Generous negative space.
 - Shapes: large corner radii (continuous iOS "squircle" curvature), consistent 1.5-2px stroke weight for line icons, optical alignment, 8pt spacing grid.
 - Accessibility: keep text contrast at WCAG AA or better (4.5:1 minimum). Widgets must be readable at a glance on both the wallpaper and in dark mode.
@@ -231,11 +239,11 @@ Always keep every asset consistent with this system. If a request would break it
 
 Make three separate images:
 
-Concept A (Cross in light): a thin, minimal cross silhouette standing alone on a quiet horizon, with a soft diffused sunrise glow behind it. Charcoal gradient sky fading to pale gray. Vast negative space.
+Concept A (Cross and guardian angel): a thin, minimal Orthodox cross silhouette (three bars: a short top bar, the main crossbar, and a slanted lower footrest bar with the left end higher) standing on a quiet horizon. Beside it stands a tall guardian angel, rendered as soft luminous light and mist rather than a solid figure: a calm face turned toward the cross, a faint halo, long robe, and large wings raised protectively. Soft diffused sunrise glow behind both. Charcoal gradient sky fading to pale gray. Vast negative space. Reverent, Byzantine-inspired, but modern and minimal.
 
 Concept B (Scripture typography): the text "Be still, and know that I am God." set in an elegant serif in the lower third, with a small caps reference "PSALM 46:10" below it. Textured charcoal stone background, subtle vignette.
 
-Concept C (Abstract / architectural): clean black-and-white interior with a tall arched window casting a soft beam of light on a plaster wall. Quiet, sacred, minimal.
+Concept C (Guardian angel close-up): a black-and-white Orthodox-icon-inspired guardian angel, shoulders and spread wings filling the lower half, a gentle face with a fine halo ring, a small Orthodox three-bar cross held in one hand. Soft fog, film grain, the upper half left almost empty. Quiet, sacred, minimal.
 
 COMPOSITION RULES FOR iPHONE
 - Keep the top 30% (clock and Dynamic Island) calm and low-detail so the lock screen clock stays legible.
@@ -244,7 +252,7 @@ COMPOSITION RULES FOR iPHONE
 - No people's faces, no text near the edges, no watermarks, no logos.
 - Style: editorial, high-end, modern, calm. Ultra-clean, sharp detail, shallow depth of field, soft shadows.
 
-Avoid: color, neon, stained glass, ornate gold, cartoon, clutter, harsh contrast, text artifacts, distorted cross, watermark.</pre></div>
+Avoid: color, neon, stained glass, ornate gold, cartoon, cherub babies, scary or dark angel, clutter, harsh contrast, text artifacts, a plain Latin cross, a footrest bar slanting the wrong way, extra arms or wings, watermark.</pre></div>
           <p class="tip">In Midjourney, paste only one concept at a time and add <b>--ar 9:19.5 --style raw</b> at the end.</p>
         </div></li>
       <li class="step" data-id="w2"><label><input type="checkbox" id="c-w2"><span>Pick one, then refine it</span></label>
@@ -252,7 +260,9 @@ Avoid: color, neon, stained glass, ornate gold, cartoon, clutter, harsh contrast
           <p>Ask for 2 more variations of your favourite. Useful follow-ups:</p>
           <ul>
             <li>“Make the top third darker and emptier so the clock pops.”</li>
-            <li>“Move the cross lower, about 60% down the image.”</li>
+            <li>“Move the cross and angel lower, about 60% down the image.”</li>
+            <li>“Make the angel more transparent, like light through fog.”</li>
+            <li>“The footrest bar must slant up on the left, like a traditional Orthodox cross.”</li>
             <li>“Add more grain, reduce contrast, warm the whites slightly.”</li>
             <li>“Make a dark-mode version: same scene at night, near-black sky.”</li>
           </ul>
@@ -264,7 +274,7 @@ Avoid: color, neon, stained glass, ornate gold, cartoon, clutter, harsh contrast
         <div class="body">
           <ol>
             <li>Go to <span class="path">Settings › Wallpaper › Add New Wallpaper › Photos</span> and pick your image.</li>
-            <li>Pinch to place the cross or verse below the clock. Tap the <b>⋯</b> button and turn <b>Depth Effect</b> off unless the cross looks good layered over the clock.</li>
+            <li>Pinch to place the cross and angel or verse below the clock. Tap the <b>⋯</b> button and turn <b>Depth Effect</b> off unless the angel's wings look good layered over the clock.</li>
             <li>Tap the clock and choose the thinnest font weight in white or light gray.</li>
             <li>Tap <b>Add</b>, then <b>Customize Home Screen</b>. Use the same image, and turn <b>Blur</b> off.</li>
           </ol>
@@ -346,12 +356,12 @@ Rules: only monochrome. Use hierarchy through size and weight, not color. Show e
       <li class="step" data-id="g2"><label><input type="checkbox" id="c-g2"><span>Make 5 to 10 verse images for the photo widget</span></label>
         <div class="body">
           <div class="prompt"><header>Verse image prompt <button class="copy" data-copy="pr-verse">Copy</button></header>
-<pre id="pr-verse">Using our style system, create a square 1:1 grayscale image for a small iPhone photo widget: a quiet black-and-white photo (misty mountains, a wooden cross, an open Bible on a table, or light through a window). In the lower third, set this verse in an elegant off-white serif with a soft dark gradient behind it, and the reference in small caps below:
+<pre id="pr-verse">Using our style system, create a square 1:1 grayscale image for a small iPhone photo widget: a quiet black-and-white photo (misty mountains, a wooden Orthodox three-bar cross, a guardian angel in soft light, an open Bible beside a candle, or light through a church window). In the lower third, set this verse in an elegant off-white serif with a soft dark gradient behind it, and the reference in small caps below:
 
 "Trust in the Lord with all your heart." PROVERBS 3:5
 
 Keep 12% padding from every edge. No color, no clutter.</pre></div>
-          <p>Swap the verse each time. Ideas: Joshua 1:9, Isaiah 40:31, Philippians 4:13, Psalm 23:1, Matthew 11:28, 2 Timothy 1:7. Save them all to the <b>Home Screen</b> album.</p>
+          <p>Swap the verse each time. Ideas: Psalm 91:11 (“For He shall give His angels charge over thee, to keep thee in all thy ways”), Joshua 1:9, Isaiah 40:31, Philippians 4:13, Psalm 23:1, Matthew 11:28, 2 Timothy 1:7. Save them all to the <b>Home Screen</b> album.</p>
         </div></li>
       <li class="step" data-id="g3"><label><input type="checkbox" id="c-g3"><span>Fast route: build with built-in widgets</span></label>
         <div class="body">
@@ -388,7 +398,7 @@ Keep 12% padding from every edge. No color, no clutter.</pre></div>
             <div class="s">Verse (small)</div><div class="i">App</div><div class="i">App</div><div class="i">App</div><div class="i">App</div>
             <div class="i">App</div><div class="i">App</div><div class="i">App</div><div class="i">App</div>
           </div>
-          <p>Leave the bottom rows empty so the wallpaper's cross shows. Put 4 icons in the dock: Phone, Messages, Camera, Bible. Page two holds the large weather and stats widget and the rest of your apps.</p>
+          <p>Leave the bottom rows empty so the cross and angel on the wallpaper show. Put 4 icons in the dock: Phone, Messages, Camera, Bible. Page two holds the large weather and stats widget and the rest of your apps.</p>
         </div></li>
       <li class="step" data-id="a2"><label><input type="checkbox" id="c-a2"><span>Set dark mode to change automatically</span></label>
         <div class="body"><p>Go to <span class="path">Settings › Display &amp; Brightness</span> and turn on <b>Automatic</b>. If you made a night wallpaper, tap <span class="path">Settings › Wallpaper</span> and use the <b>Appearance</b> option, or link it to a Focus.</p></div></li>
@@ -419,7 +429,7 @@ const G={
   web:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   mail:'<path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/>',
   music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
-  bible:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v7M9.5 10.5h5"/>',
+  bible:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 7v10M10.8 8.6h2.4M9.6 10.6h4.8M10.6 15.2l2.8-1"/>',
   set:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
   photo:'<path d="M3 5h18v14H3z"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/>',
   cal:'<path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/>',
@@ -444,8 +454,8 @@ $('mCal').innerHTML=['S','M','T','W','T','F','S'].map(d=>`<b>${d}</b>`).join('')
 const setRes=v=>document.querySelectorAll('.res').forEach(e=>e.textContent=v);
 
 /* single icon prompt */
-const apps=['Phone','Messages','Safari','Camera','Photos','Mail','Maps','Notes','Calendar','Clock','Weather','Music','Podcasts','Settings','Health','Wallet','Bible','Prayer journal','Fitness','Books','Files','Spotify','Instagram','YouTube'];
-const hint={Phone:'a classic phone handset',Messages:'a speech bubble',Safari:'a compass',Camera:'a camera body with a round lens',Photos:'a framed landscape with a small sun',Mail:'an envelope',Maps:'a folded map',Notes:'a page with lines',Calendar:'a calendar page',Clock:'a round clock face',Weather:'a cloud with a small sun',Music:'a double music note',Podcasts:'a microphone with sound arcs',Settings:'two horizontal sliders',Health:'a heart outline',Wallet:'a wallet with a card',Bible:'a closed book with a small cross on the cover','Prayer journal':'an open book with a ribbon bookmark',Fitness:'a heartbeat line',Books:'an open book',Files:'a folder',Spotify:'three curved sound-wave arcs inside a circle',Instagram:'a rounded square camera outline with a circle lens',YouTube:'a rounded rectangle with a play triangle'};
+const apps=['Phone','Messages','Safari','Camera','Photos','Mail','Maps','Notes','Calendar','Clock','Weather','Music','Podcasts','Settings','Health','Wallet','Bible','Prayer journal','Guardian angel','Fitness','Books','Files','Spotify','Instagram','YouTube'];
+const hint={Phone:'a classic phone handset',Messages:'a speech bubble',Safari:'a compass',Camera:'a camera body with a round lens',Photos:'a framed landscape with a small sun',Mail:'an envelope',Maps:'a folded map',Notes:'a page with lines',Calendar:'a calendar page',Clock:'a round clock face',Weather:'a cloud with a small sun',Music:'a double music note',Podcasts:'a microphone with sound arcs',Settings:'two horizontal sliders',Health:'a heart outline',Wallet:'a wallet with a card',Bible:'a closed book with a small Orthodox three-bar cross on the cover','Prayer journal':'an open book with a ribbon bookmark','Guardian angel':'a simple angel with raised wings and a halo ring',Fitness:'a heartbeat line',Books:'an open book',Files:'a folder',Spotify:'three curved sound-wave arcs inside a circle',Instagram:'a rounded square camera outline with a circle lens',YouTube:'a rounded rectangle with a play triangle'};
 $('iconName').innerHTML=apps.map(a=>`<option>${a}</option>`).join('');
 const one=()=>{const n=$('iconName').value,d=$('iconVar').value==='dark';
   $('pr-one').textContent=`Using our icon rules, create ONE iOS app icon for "${n}": 1024x1024 px full-bleed square, no rounded corners. ${d?'Dark':'Light'} variant: ${d?'near-black (#0E0E0E) tile with an off-white (#F2F0EC)':'warm off-white (#F2F0EC) tile with a charcoal (#2B2B2B)'} minimal line glyph of ${hint[n]}. Same stroke weight, rounded caps and size (about 55% of the tile) as the icons before it. Optically centered, faint grain, faint top light. No text, no color, no shadow outside the tile.`;};
