@@ -1,0 +1,42 @@
+{
+ "skill": "070e2f67.3998ce4b",
+ "harness": "1.1",
+ "name": "To-do",
+ "prompt": "a to do list widget in the same red angel style, with my tasks from Notion",
+ "look": {
+  "level": 3,
+  "style": "Psalter page",
+  "idea": "How many tasks are left, and which come first",
+  "hero": "A bone page with the count of open tasks",
+  "archetype": "color-coded list",
+  "palette": "deep blood red ground, bone ink and paper, a red accent for late tasks",
+  "type": "default"
+ },
+ "hosts": [
+  "app.notion.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Notion",
+  "tools": [
+   "notion-query-data-sources",
+   "notion-update-page"
+  ],
+  "reads": [
+   "notion-query-data-sources"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
