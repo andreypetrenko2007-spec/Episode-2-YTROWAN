@@ -1,15 +1,67 @@
 {
-  "level": 3,
-  "use": "personal",
-  "core": "my open to-dos from Notion, each with its due day, late ones marked, a Done tick on each, and how many are left",
-  "asked": "same style as the red angel wallpaper, icons and other widgets: dark blood red ground, bone white ink, bright red accent, Orthodox Christian feel",
-  "theme": false,
-  "build": "tasks",
-  "things": ["prayer rope knots", "Orthodox three-bar cross", "vigil lamp", "psalter page", "candle stand", "church bell"],
-  "ideas": [
-    {"name": "Prayer rope", "body": "a short row of red knots under the count, one knot per open task, done ones fade; rows of tasks below on the blood red ground", "holds": "the count leads, the knots show how many are left, the first row is the most urgent task with Done", "detail": "no tassel or cross drawing beyond the knots", "own": false, "ground": "#1C0405 #2E0709 #F2E6DC #E8352A, dark twin #1C0405", "type": "default", "rows": "bone title over a gray due line, red when late, a check at the end", "fit": 5, "calm": false},
-    {"name": "Psalter page", "body": "a bone page block with a red initial holding the count, tasks listed beside it", "holds": "the page holds the count, rows hold tasks", "detail": "no ornament", "own": false, "ground": "#0B0505 #F2E6DC #8E1A16 #2A0507", "type": "default", "rows": "title and due", "fit": 4, "calm": false},
-    {"name": "Candle stand", "body": "a red candle per task that is due this week", "holds": "candle height is days left", "detail": "no flames", "own": false, "ground": "#140303 #B3121B #F2E6DC #3A0A0A", "type": "rounded", "rows": "title and due", "fit": 3, "calm": false},
-    {"name": "Plain night card", "body": "near black ground, bone ink, one red accent for late tasks and the check", "holds": "count on top, rows below", "detail": "no motif", "own": false, "ground": "#0E0808 #F2E6DC #E8352A #2B1A1A", "type": "default", "rows": "title and due", "fit": 4, "calm": true}
-  ]
+ "level": 3,
+ "use": "personal",
+ "core": "my open to-dos from Notion, each with its due day, late ones marked, a Done tick on each, and how many are left",
+ "asked": "same style as the red angel wallpaper, icons and other widgets: dark blood red ground, bone white ink, bright red accent, Orthodox Christian feel",
+ "theme": false,
+ "build": "tasks",
+ "things": [
+  "prayer rope knots",
+  "Orthodox three-bar cross",
+  "vigil lamp",
+  "psalter page",
+  "candle stand",
+  "church bell"
+ ],
+ "ideas": [
+  {
+   "name": "Prayer rope",
+   "body": "a short row of red knots under the count, one knot per open task, done ones fade; rows of tasks below on the blood red ground",
+   "holds": "the count leads, the knots show how many are left, the first row is the most urgent task with Done",
+   "detail": "no tassel or cross drawing beyond the knots",
+   "own": false,
+   "ground": "#1C0405 #2E0709 #F2E6DC #E8352A, dark twin #1C0405",
+   "type": "default",
+   "rows": "bone title over a gray due line, red when late, a check at the end",
+   "fit": 5,
+   "calm": false
+  },
+  {
+   "name": "Psalter page",
+   "body": "a bone page block with a red initial holding the count, tasks listed beside it",
+   "holds": "the page holds the count, rows hold tasks",
+   "detail": "no ornament",
+   "own": false,
+   "ground": "#0B0505 #F2E6DC #8E1A16 #2A0507",
+   "type": "default",
+   "rows": "title and due",
+   "fit": 4,
+   "calm": false
+  },
+  {
+   "name": "Candle stand",
+   "body": "a red candle per task that is due this week",
+   "holds": "candle height is days left",
+   "detail": "no flames",
+   "own": false,
+   "ground": "#140303 #B3121B #F2E6DC #3A0A0A",
+   "type": "rounded",
+   "rows": "title and due",
+   "fit": 3,
+   "calm": false
+  },
+  {
+   "name": "Plain night card",
+   "body": "near black ground, bone ink, one red accent for late tasks and the check",
+   "holds": "count on top, rows below",
+   "detail": "no motif",
+   "own": false,
+   "ground": "#0E0808 #F2E6DC #E8352A #2B1A1A",
+   "type": "default",
+   "rows": "title and due",
+   "fit": 4,
+   "calm": true
+  }
+ ],
+ "ownLook": true
 }
